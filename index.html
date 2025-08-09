@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backping Style Linktree</title>
+    <style>
+        :root {
+            --bg: #18181b;
+            --card-bg: #232329;
+            --accent: #00ffb3;
+            --accent2: #00cfff;
+            --text: #f4f4f5;
+            --muted: #a1a1aa;
+            --shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #18181b 0%, #232329 100%);
+            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .container {
+            background: var(--card-bg);
+            border-radius: 2rem;
+            box-shadow: var(--shadow);
+            padding: 2.5rem 2rem 2rem 2rem;
+            max-width: 350px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            animation: popIn 1s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8) translateY(40px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #18181b;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 4px 24px 0 rgba(0,255,179,0.15);
+            border: 3px solid var(--bg);
+            animation: avatarPulse 2s infinite alternate;
+        }
+        @keyframes avatarPulse {
+            0% { box-shadow: 0 4px 24px 0 rgba(0,255,179,0.15); }
+            100% { box-shadow: 0 0px 40px 8px rgba(0,255,179,0.25); }
+        }
+        .profile-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: var(--text);
+        }
+        .profile-desc {
+            font-size: 1rem;
+            color: var(--muted);
+            text-align: center;
+            max-width: 220px;
+        }
+        .links {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+            color: #18181b;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            text-decoration: none;
+            box-shadow: 0 2px 12px 0 rgba(0,255,179,0.10);
+            transition: transform 0.18s cubic-bezier(.68,-0.55,.27,1.55), box-shadow 0.18s, background 0.18s;
+            position: relative;
+            overflow: hidden;
+        }
+        .link::before {
+            content: '';
+            position: absolute;
+            left: -60px;
+            top: 0;
+            width: 60px;
+            height: 100%;
+            background: rgba(0,255,179,0.13);
+            filter: blur(12px);
+            transition: left 0.3s cubic-bezier(.68,-0.55,.27,1.55);
+            z-index: 0;
+        }
+        .link:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 6px 24px 0 rgba(0,255,179,0.18);
+            background: linear-gradient(90deg, var(--accent2) 0%, var(--accent) 100%);
+        }
+        .link:hover::before {
+            left: 100%;
+        }
+        .icon {
+            font-size: 1.5rem;
+            background: rgba(24,24,27,0.13);
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            transition: background 0.18s;
+        }
+        .link:hover .icon {
+            background: rgba(0,255,179,0.18);
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 0.5rem 1.5rem 0.5rem;
+                max-width: 98vw;
+            }
+            .profile-desc {
+                font-size: 0.95rem;
+            }
+            .link {
+                font-size: 1rem;
+                padding: 0.9rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <section class="profile">
+            <div class="avatar">💻</div>
+            <div class="profile-name">TECHINNNNNNNN</div>
+            <div class="profile-desc">Personal linktree page</div>
+        </section>
+        <section class="links">
+            <a class="link" href="https://github.com/TECHINNNNNNNN/manit" target="_blank" rel="noopener noreferrer">
+                <span class="icon">GH</span>
+                <span>GitHub</span>
+            </a>
+        </section>
+    </main>
+    <script>
+        // No extra JS needed for this simple backping style
+    </script>
+</body>
+</html>
